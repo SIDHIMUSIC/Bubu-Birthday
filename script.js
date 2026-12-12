@@ -64,7 +64,6 @@ function unlockSite() {
   const val = passwordInput.value.trim().toLowerCase();
   if (val === CONFIG.password) {
     passwordGate.classList.add('hidden');
-    // try auto play after unlock (user gesture)
     tryPlayMusic();
     showToast('Welcome, Bubu ♡');
   } else {
@@ -80,7 +79,6 @@ passwordInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') unlockSite();
 });
 
-// Focus input on load
 window.addEventListener('load', () => {
   setTimeout(() => passwordInput.focus(), 400);
 });
@@ -93,7 +91,6 @@ async function tryPlayMusic() {
     musicStarted = true;
     updateSoundUI(true);
   } catch (e) {
-    // autoplay blocked — wait for next user action
     showToast('Tap the ♫ button to play music');
   }
 }
@@ -129,7 +126,6 @@ async function toggleMusic() {
 
 soundToggle.addEventListener('click', toggleMusic);
 
-// Pause when tab is hidden / user leaves
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && !music.paused) {
     music.pause();
@@ -168,7 +164,7 @@ setInterval(updateCountdown, 1000);
 // ========== ENVELOPE + LETTERS ==========
 let envelopeOpened = false;
 
-envelope.addEventListener('click', () => {
+function openEnvelope() {
   if (envelopeOpened) return;
   envelopeOpened = true;
   envelope.classList.add('open');
@@ -179,13 +175,28 @@ envelope.addEventListener('click', () => {
     letterCard.hidden = false;
     showLetter(1);
   }, 650);
-});
+}
+
+function closeLetter() {
+  letterCard.hidden = true;
+  letterOptions.hidden = true;
+  envelope.classList.remove('open');
+  envelopeWrapper.style.display = 'flex';
+  envelopeOpened = false;
+}
+
+envelope.addEventListener('click', openEnvelope);
+
+document.getElementById('closeLetterBtn').addEventListener('click', closeLetter);
 
 function showLetter(num) {
   letterContent.innerHTML = LETTERS[num] || LETTERS[1];
   document.querySelectorAll('.letter-tab').forEach(tab => {
     tab.classList.toggle('active', tab.dataset.letter == num);
   });
+  letterCard.style.animation = 'none';
+  letterCard.offsetHeight;
+  letterCard.style.animation = 'letterReveal .55s ease';
 }
 
 document.querySelectorAll('.letter-tab').forEach(tab => {
