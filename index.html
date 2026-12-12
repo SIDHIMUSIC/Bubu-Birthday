@@ -50,7 +50,6 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero">
       <div class="eyebrow">
         <span class="eyebrow-line"></span>
@@ -66,7 +65,6 @@
       <div class="scroll-cue"><span></span> SCROLL TO FEEL THE LOVE</div>
     </section>
 
-    <!-- Countdown -->
     <section class="countdown-section reveal">
       <p class="section-kicker">THE DAY WE CELEBRATE YOU</p>
       <h2>Counting down to <em>your day</em></h2>
@@ -82,7 +80,6 @@
       <p class="tiny-note" id="countdownNote">Every second brings us closer to your special day.</p>
     </section>
 
-    <!-- Envelope Letter Section -->
     <section class="message-section reveal" id="letter">
       <p class="section-kicker">A LETTER JUST FOR YOU</p>
       <h2>Open the <em>envelope</em></h2>
@@ -98,11 +95,11 @@
         </div>
       </div>
 
-      <!-- Letter options / multiple letters -->
       <div class="letter-options" id="letterOptions" hidden>
         <button class="letter-tab active" data-letter="1">Letter 1</button>
         <button class="letter-tab" data-letter="2">Letter 2</button>
         <button class="letter-tab" data-letter="3">A Wish</button>
+        <button class="letter-close-btn" id="closeLetterBtn" title="Close letter">✕ Close</button>
       </div>
 
       <div class="letter-card" id="letterCard" hidden>
@@ -111,16 +108,11 @@
           <span>13 / 12 / 26</span>
         </div>
         <div class="letter-flower">❀</div>
-
-        <div class="letter-content" id="letterContent">
-          <!-- filled by JS -->
-        </div>
-
+        <div class="letter-content" id="letterContent"></div>
         <div class="letter-seal-bottom">H <span>♥</span> B</div>
       </div>
     </section>
 
-    <!-- Gallery -->
     <section class="gallery-section reveal">
       <p class="section-kicker">LITTLE MOMENTS, BIG FEELINGS</p>
       <h2>My favourite <em>memories</em></h2>
@@ -190,7 +182,6 @@
       </div>
     </section>
 
-    <!-- Wish section -->
     <section class="wish-section reveal">
       <div class="wish-orbit">✧</div>
       <p class="section-kicker">MAKE A WISH, BIRTHDAY GIRL</p>
@@ -200,7 +191,6 @@
       <p class="wish-feedback" id="wishFeedback" aria-live="polite"></p>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
       <div class="footer-heart">♥</div>
       <p class="footer-small">MADE WITH ALL MY LOVE</p>
@@ -212,7 +202,6 @@
 
   <audio id="bgMusic" src="audio/music.mp3" loop preload="auto"></audio>
   <div class="toast" id="toast" role="status"></div>
-
   <script src="script.js"></script>
 </body>
 </html>
